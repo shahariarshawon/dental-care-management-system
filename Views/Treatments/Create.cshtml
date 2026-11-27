@@ -1,0 +1,118 @@
+﻿@model DentalCareManagementSystem.Models.Treatment
+
+@{
+    ViewData["Title"] = "Add Treatment";
+}
+
+<h2>Add New Treatment</h2>
+
+<p class="text-muted">
+    Enter the patient's treatment information.
+</p>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PatientId" class="form-label">
+                    Select Patient
+                </label>
+
+                <select asp-for="PatientId"
+                        asp-items="ViewBag.Patients"
+                        class="form-select">
+
+                    <option value="">-- Select Patient --</option>
+
+                </select>
+
+                <span asp-validation-for="PatientId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TreatmentName" class="form-label">
+                    Treatment Name
+                </label>
+
+                <input asp-for="TreatmentName"
+                       class="form-control"
+                       placeholder="e.g. Teeth Cleaning, Root Canal" />
+
+                <span asp-validation-for="TreatmentName"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter treatment details">
+                </textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cost" class="form-label">
+                    Treatment Cost (৳)
+                </label>
+
+                <input asp-for="Cost"
+                       type="number"
+                       step="0.01"
+                       min="0"
+                       class="form-control"
+                       placeholder="Enter treatment cost" />
+
+                <span asp-validation-for="Cost"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TreatmentDate" class="form-label">
+                    Treatment Date
+                </label>
+
+                <input asp-for="TreatmentDate"
+                       type="date"
+                       asp-format="{0:yyyy-MM-dd}"
+                       min="@DateTime.Now.ToString("yyyy-MM-dd")"
+                       class="form-control" />
+
+                <span asp-validation-for="TreatmentDate"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Treatment
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

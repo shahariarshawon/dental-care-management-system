@@ -1,0 +1,388 @@
+
+/* ==============================
+   1. Website Color Variables
+================================ */
+
+:root {
+    --primary: #0F766E;
+    --primary-dark: #115E59;
+    --navy: #16324F;
+    --background: #F4F7FA;
+    --white: #FFFFFF;
+    --text: #1F2937;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --shadow: 0 4px 15px rgba(15, 35, 55, 0.06);
+}
+
+
+/* ==============================
+   2. General Styling
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+.app-container {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+    a:hover {
+        color: var(--primary-dark);
+    }
+
+
+/* ==============================
+   3. Navigation Bar
+================================ */
+
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 35, 55, 0.04);
+    padding: 12px 0;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 10px;
+    margin-right: 10px;
+}
+
+.brand-name {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.navbar-nav .nav-link {
+    color: #475569;
+    font-weight: 500;
+    padding: 9px 13px !important;
+    margin: 0 2px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+    .navbar-nav .nav-link:hover {
+        background-color: #E9F5F3;
+        color: var(--primary);
+    }
+
+.navbar-toggler {
+    border-color: var(--border);
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   4. Cards
+================================ */
+
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card.shadow-sm {
+    box-shadow: var(--shadow) !important;
+}
+
+/* Dashboard card accents */
+
+.card.border-primary {
+    border-left: 4px solid #3B82F6 !important;
+}
+
+.card.border-success {
+    border-left: 4px solid #10B981 !important;
+}
+
+.card.border-warning {
+    border-left: 4px solid #F59E0B !important;
+}
+
+.card.border-info {
+    border-left: 4px solid #06B6D4 !important;
+}
+
+
+/* ==============================
+   5. Buttons
+================================ */
+
+.btn {
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+    .btn-primary:hover {
+        background-color: var(--primary-dark);
+        border-color: var(--primary-dark);
+    }
+
+.btn-success {
+    background-color: #15803D;
+    border-color: #15803D;
+}
+
+.btn-secondary {
+    background-color: #64748B;
+    border-color: #64748B;
+}
+
+.btn-info {
+    background-color: #0E7490;
+    border-color: #0E7490;
+    color: white;
+}
+
+    .btn-info:hover {
+        background-color: #155E75;
+        border-color: #155E75;
+        color: white;
+    }
+
+.btn-warning {
+    color: #1F2937;
+}
+
+.btn-danger {
+    background-color: #DC2626;
+    border-color: #DC2626;
+}
+
+.btn-sm {
+    padding: 6px 11px;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   6. Forms
+================================ */
+
+.form-label {
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #D5DEE8;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background-color: white;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+textarea.form-control {
+    min-height: 100px;
+}
+
+.text-danger {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+
+/* ==============================
+   7. Tables
+================================ */
+
+.table-responsive {
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: #F1F5F9;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .table tbody td {
+        color: #475569;
+        padding: 13px 12px;
+    }
+
+    .table tbody tr:hover > * {
+        background-color: #F8FAFC;
+    }
+
+    .table td .btn {
+        margin: 2px;
+    }
+
+
+/* ==============================
+   8. Alerts
+================================ */
+
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 16px;
+}
+
+.alert-success {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.alert-danger {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.alert-warning {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+
+/* ==============================
+   9. Search Input
+================================ */
+
+.input-group .form-control {
+    min-width: 0;
+}
+
+.input-group .btn {
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+
+/* ==============================
+   10. Footer
+================================ */
+
+.app-footer {
+    background-color: white;
+    border-top: 1px solid var(--border);
+    padding: 18px 0;
+    margin-top: 25px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ==============================
+   11. Mobile Responsive Design
+================================ */
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding-top: 12px;
+    }
+
+        .navbar-nav .nav-link {
+            margin: 3px 0;
+        }
+}
+
+@media (max-width: 576px) {
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .btn {
+        margin-bottom: 4px;
+    }
+}

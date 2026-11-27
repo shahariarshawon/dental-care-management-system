@@ -1,0 +1,111 @@
+﻿@model IEnumerable<DentalCareManagementSystem.Models.Patient>
+
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Patient Management</h2>
+        <p class="text-muted">Manage all registered patients.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Add New Patient
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-5">
+            <input type="text"
+                   name="searchString"
+                   value="@(ViewData["CurrentFilter"])"
+                   class="form-control"
+                   placeholder="Search by name or phone number" />
+        </div>
+
+        <div class="col-auto mt-2 mt-md-0">
+            <button type="submit" class="btn btn-outline-primary">
+                Search
+            </button>
+
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Clear
+            </a>
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+
+        <thead class="table-light">
+            <tr>
+                <th>Full Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Date of Birth</th>
+                <th>Address</th>
+                <th style="min-width: 150px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model.Any())
+            {
+                @foreach (var patient in Model)
+                {
+                    <tr>
+                        <td>@patient.FullName</td>
+                        <td>@patient.Phone</td>
+                        <td>@patient.Email</td>
+
+                        <td>
+                            @(patient.DateOfBirth?.ToString("dd MMM yyyy") ?? "—")
+                        </td>
+
+                        <td>@patient.Address</td>
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@patient.PatientId"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@patient.PatientId"
+                               class="btn btn-sm btn-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">
+                        No patients found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

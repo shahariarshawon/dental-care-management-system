@@ -1,0 +1,98 @@
+﻿@model DentalCareManagementSystem.Models.Patient
+
+@{
+    ViewData["Title"] = "Add Patient";
+}
+
+<h2>Add New Patient</h2>
+
+<p class="text-muted">Enter the patient's information below.</p>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label">
+                </label>
+
+                <input asp-for="FullName" class="form-control"
+                       placeholder="Enter full name" />
+
+                <span asp-validation-for="FullName"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label">
+                </label>
+
+                <input asp-for="Phone" class="form-control"
+                       placeholder="Enter phone number" />
+
+                <span asp-validation-for="Phone"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">
+                </label>
+
+                <input asp-for="Email" class="form-control"
+                       placeholder="Enter email address" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DateOfBirth" class="form-label">
+                </label>
+
+                <input asp-for="DateOfBirth"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="DateOfBirth"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label">
+                </label>
+
+                <textarea asp-for="Address"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter address"></textarea>
+
+                <span asp-validation-for="Address"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Patient
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,113 @@
+﻿@model DentalCareManagementSystem.Models.Appointment
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h2>Book New Appointment</h2>
+
+<p class="text-muted">
+    Select a patient and dentist to schedule an appointment.
+</p>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <form asp-controller="Appointments"
+              asp-action="Create"
+              method="post">
+
+            <!-- Display all validation errors -->
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <!-- Patient -->
+            <div class="mb-3">
+                <label asp-for="PatientId" class="form-label">
+                    Select Patient
+                </label>
+
+                <select asp-for="PatientId"
+                        asp-items="ViewBag.Patients"
+                        class="form-select">
+
+                    <option value="">-- Select Patient --</option>
+
+                </select>
+
+                <span asp-validation-for="PatientId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Dentist -->
+            <div class="mb-3">
+                <label asp-for="DentistId" class="form-label">
+                    Select Dentist
+                </label>
+
+                <select asp-for="DentistId"
+                        asp-items="ViewBag.Dentists"
+                        class="form-select">
+
+                    <option value="">-- Select Dentist --</option>
+
+                </select>
+
+                <span asp-validation-for="DentistId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Appointment Date -->
+            <div class="mb-3">
+                <label asp-for="AppointmentDate"
+                       class="form-label">
+                    Appointment Date & Time
+                </label>
+
+                <input asp-for="AppointmentDate"
+                       type="datetime-local"
+                       asp-format="{0:yyyy-MM-ddTHH:mm}"
+                       min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+                       class="form-control" />
+
+                <span asp-validation-for="AppointmentDate"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Reason -->
+            <div class="mb-3">
+                <label asp-for="Reason" class="form-label">
+                    Reason for Appointment
+                </label>
+
+                <textarea asp-for="Reason"
+                          class="form-control"
+                          rows="3"
+                          placeholder="e.g. Tooth pain, regular checkup, teeth cleaning">
+                </textarea>
+
+                <span asp-validation-for="Reason"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Book Appointment
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
